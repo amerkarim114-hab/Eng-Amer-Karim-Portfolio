@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشروط والدعم | Terms & Support</title>
+<meta name="description" content="الموقع الشخصي لـ عامر كريم — طالب ثانوية عامة 2027 (علمي رياضة) ومطوّر ويب: مشاريع حقيقية، شهادات، وخبرة.">
+<meta property="og:title" content="Eng Amer Karim — عامر كريم">
+<meta property="og:description" content="طالب ثانوية عامة 2027 (علمي رياضة) ومطوّر ويب — مشاريع حقيقية وشهادات موثّقة.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@300;400;600;700;800;900&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#000000;
+    --dark:#141414;
+    --dark-2:#1b1b1b;
+    --white:#ffffff;
+    --grey:#9aa0a6;
+    --grey-2:#6b7075;
+    --line-dark:rgba(255,255,255,.14);
+    --line-light:#e3e3e3;
+    --pad:clamp(22px,5vw,72px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--black);color:var(--white);
+    font-family:"Cairo","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  }
+  html[lang="en"] body{font-family:"Inter","Cairo",system-ui,sans-serif;line-height:1.65}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* ---------- fixed chrome ---------- */
+  .brandmark{
+    position:fixed;inset-inline-start:var(--pad);top:26px;z-index:60;
+    display:flex;align-items:center;gap:10px;
+    font-family:"Inter",sans-serif;font-weight:800;font-size:12.5px;letter-spacing:2.4px;text-transform:uppercase;
+  }
+  .brandmark .cube{
+    width:26px;height:26px;border:2px solid #fff;border-radius:3px;position:relative;flex:0 0 auto;
+    transform:rotate(0deg);
+  }
+  .brandmark .cube:before,.brandmark .cube:after{
+    content:"";position:absolute;inset:5px;border:2px solid #fff;
+  }
+  .brandmark .cube:before{clip-path:polygon(0 0,100% 0,50% 50%)}
+  .brandmark .cube:after{clip-path:polygon(0 100%,100% 100%,50% 50%)}
+  .brandmark span.txt{opacity:.92}
+  @media (max-width:700px){ .brandmark span.txt{display:none} .brandmark{top:18px} }
+
+  .langbtn{
+    position:fixed;inset-inline-end:var(--pad);top:24px;z-index:60;
+    background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;
+    font:inherit;font-size:12.5px;font-weight:700;letter-spacing:1px;
+    padding:7px 14px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);
+  }
+  .langbtn:hover{border-color:#fff}
+  .on-light .brandmark .cube,.on-light .brandmark .cube:before,.on-light .brandmark .cube:after{border-color:#111}
+  .on-light .brandmark{color:#111}
+  .on-light .langbtn{border-color:rgba(0,0,0,.3);color:#111}
+
+  /* ---------- slides ---------- */
+  .slide{
+    min-height:100vh;display:flex;align-items:center;
+    padding:110px var(--pad) 90px;position:relative;
+  }
+  .slide.dark{background:var(--dark)}
+  .slide.black{background:var(--black)}
+  .slide.white{background:var(--white);color:#111}
+  .inner{width:100%;max-width:1240px;margin:0 auto}
+  @media (max-width:860px){ .slide{min-height:auto;padding:80px var(--pad) 64px} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(1100px 520px at 82% 12%,rgba(80,120,160,.16),transparent 60%),
+      radial-gradient(900px 480px at 12% 88%,rgba(120,90,60,.14),transparent 62%),
+      linear-gradient(160deg,#171717 0%,#0d0d0d 60%,#000 100%);
+    min-height:100vh;
+  }
+  .hero .inner{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 200px)}
+  .hero .kicker{
+    font-family:"Inter",sans-serif;font-size:12.5px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--grey);font-weight:600;margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:"Inter","Cairo",sans-serif;font-weight:900;
+    font-size:clamp(46px,10.5vw,132px);line-height:.94;letter-spacing:-.03em;
+    margin:0;text-transform:uppercase;
+  }
+  html[lang="ar"] .hero h1{font-family:"Cairo",sans-serif;font-size:clamp(44px,9vw,116px);letter-spacing:-.01em;line-height:1.08}
+  .hero .sub{
+    margin-top:20px;color:var(--grey);font-weight:600;
+    font-size:clamp(15px,2.1vw,21px);max-width:34ch;
+  }
+  .hero .rule{height:1px;background:var(--line-dark);margin:38px 0 22px;max-width:520px}
+  .hero .meta{display:flex;gap:26px;flex-wrap:wrap;color:var(--grey);font-size:13.5px;font-weight:600;letter-spacing:.4px}
+  .hero .meta b{color:#fff;font-weight:800}
+  .scrolldown{
+    position:absolute;inset-inline-start:var(--pad);bottom:34px;font-size:12px;letter-spacing:2px;
+    text-transform:uppercase;color:var(--grey-2);display:flex;align-items:center;gap:10px;
+  }
+  .scrolldown .ln{width:44px;height:1px;background:var(--grey-2);display:inline-block}
+
+  /* ---------- headings ---------- */
+  h2.big{
+    font-family:"Inter","Cairo",sans-serif;font-weight:900;text-transform:uppercase;
+    font-size:clamp(34px,6.4vw,72px);line-height:.98;letter-spacing:-.03em;margin:0;
+  }
+  html[lang="ar"] h2.big{font-family:"Cairo",sans-serif;letter-spacing:0;line-height:1.12;text-transform:none}
+  .slide.white h2.big{color:#111}
+  .subhead{
+    font-family:"Inter",sans-serif;font-size:12.5px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--grey-2);font-weight:700;margin-bottom:14px;
+  }
+  .slide.white .subhead{color:#8a8a8a}
+  p.lead{font-size:clamp(15.5px,1.9vw,18.5px);color:#d9dcde;margin:0 0 16px;max-width:62ch}
+  .slide.white p.lead{color:#333}
+  p.lead.dim{color:var(--grey)}
+
+  /* ---------- about ---------- */
+  .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,64px);align-items:center}
+  .mono-card{
+    aspect-ratio:4/5;border:1px solid var(--line-dark);border-radius:6px;
+    background:
+      radial-gradient(520px 300px at 30% 20%,rgba(90,140,190,.18),transparent 60%),
+      linear-gradient(150deg,#1e1e1e,#0b0b0b);
+    display:grid;place-items:center;position:relative;overflow:hidden;
+  }
+  .mono-card .ak{
+    font-family:"Inter",sans-serif;font-weight:900;font-size:clamp(64px,12vw,150px);
+    letter-spacing:-.06em;color:rgba(255,255,255,.9);line-height:1;
+  }
+  .mono-card .cap{
+    position:absolute;bottom:16px;inset-inline-start:18px;font-size:11.5px;letter-spacing:2px;
+    text-transform:uppercase;color:rgba(255,255,255,.45);
+  }
+  .facts{margin-top:26px;border-top:1px solid var(--line-dark)}
+  .facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line-dark);font-size:14.5px}
+  .facts .l{color:var(--grey-2);font-weight:600}
+  .facts .v{font-weight:700;text-align:end}
+  @media (max-width:860px){ .about{grid-template-columns:1fr} .mono-card{aspect-ratio:16/10} }
+
+  /* ---------- services ---------- */
+  .services{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,64px);align-items:start}
+  .svc-list{border-top:1px solid var(--line-dark)}
+  .svc{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:24px 0;border-bottom:1px solid var(--line-dark)}
+  .svc .n{font-family:"Inter",sans-serif;font-size:15px;font-weight:700;color:var(--grey-2);padding-top:4px}
+  .svc h3{margin:0 0 6px;font-size:clamp(18px,2.2vw,23px);font-weight:800;letter-spacing:-.01em}
+  .svc p{margin:0;color:var(--grey);font-size:15px}
+  @media (max-width:860px){ .services{grid-template-columns:1fr} }
+
+  /* ---------- certifications ---------- */
+  .cert-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:34px}
+  .cert-head .count{margin-inline-start:auto;font-size:13.5px;color:#8a8a8a;font-weight:700}
+  .cert-row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,30px)}
+  .cert-card{border:1px solid #111;background:#fff;display:flex;flex-direction:column}
+  .cert-card .frame{
+    background:#f4f4f4;display:grid;place-items:center;padding:10px;height:clamp(180px,20vw,240px);
+  }
+  .cert-card img{width:100%;height:100%;object-fit:contain}
+  .cert-card .bar{
+    background:#000;color:#fff;padding:11px 14px;font-size:13.5px;font-weight:700;line-height:1.5;
+  }
+  .cert-card .bar small{display:block;color:#a9a9a9;font-weight:600;font-size:11.5px;letter-spacing:.6px;margin-top:2px}
+  @media (max-width:860px){ .cert-row{grid-template-columns:1fr} .cert-card .frame{height:220px} }
+  .cert-foot{margin-top:26px;font-size:13.5px;color:#666}
+  .cert-foot a{font-weight:800;color:#111;border-bottom:1px solid #111}
+
+  /* ---------- sample work ---------- */
+  .work{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(20px,3vw,48px);align-items:start}
+  .work .label{
+    font-family:"Playfair Display",serif;font-style:italic;font-weight:600;
+    font-size:clamp(34px,5.4vw,62px);line-height:1.05;color:#fff;
+  }
+  html[lang="ar"] .work .label{font-family:"Cairo",sans-serif;font-style:normal;font-weight:900}
+  .work .body{display:grid;gap:18px}
+  .work .top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .work .num{font-family:"Inter",sans-serif;font-size:15px;font-weight:700;color:var(--grey-2)}
+  .work .title{font-size:clamp(20px,2.6vw,30px);font-weight:800;margin:0;letter-spacing:-.02em}
+  .work .desc{color:var(--grey);font-size:15.5px;margin:0;max-width:62ch}
+  .work .shot{
+    border:1px solid var(--line-dark);border-radius:6px;overflow:hidden;background:#0a0a0a;
+    box-shadow:0 30px 70px -40px rgba(0,0,0,.9);
+  }
+  .work .shot img{width:100%}
+  .work .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:2px}
+  .work .live{
+    display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;letter-spacing:.4px;
+    border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px;
+  }
+  .work .live:hover{border-color:#fff}
+  .work .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .work .tag{border:1px solid var(--line-dark);border-radius:999px;padding:4px 11px;font-size:12px;color:var(--grey);font-weight:700}
+  .css-shot{
+    aspect-ratio:16/9;display:grid;place-items:center;text-align:center;
+    background:
+      radial-gradient(600px 300px at 30% 30%,rgba(60,110,160,.35),transparent 62%),
+      radial-gradient(500px 260px at 75% 70%,rgba(150,90,60,.3),transparent 62%),
+      #05070d;
+  }
+  .css-shot .t{font-family:"Inter",sans-serif;font-weight:900;letter-spacing:.22em;font-size:clamp(18px,3vw,32px);text-transform:uppercase}
+  .css-shot .s{color:var(--grey);font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;margin-top:10px}
+  @media (max-width:860px){ .work{grid-template-columns:1fr} }
+
+  /* ---------- experience / education ---------- */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px)}
+  .col{max-width:900px}
+  .exp{border-top:1px solid var(--line-dark);padding:22px 0;display:grid;grid-template-columns:1fr auto;gap:4px 18px}
+  .exp h3{margin:0;font-size:18.5px;font-weight:800}
+  .exp .org{color:var(--grey);font-size:14px;font-weight:600;margin:2px 0 0}
+  .exp .when{color:var(--grey-2);font-size:13px;font-weight:700;white-space:nowrap}
+  .exp p{grid-column:1/-1;margin:8px 0 0;color:var(--grey);font-size:14.5px}
+  @media (max-width:860px){ .two{grid-template-columns:1fr} }
+
+  /* ---------- contact ---------- */
+  .contact-h{font-family:"Inter","Cairo",sans-serif;font-weight:300;font-size:clamp(38px,7vw,86px);letter-spacing:-.03em;margin:0 0 40px;color:#e8e8e8}
+  html[lang="ar"] .contact-h{font-family:"Cairo",sans-serif;font-weight:900;letter-spacing:0}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,30px);border-top:1px solid var(--line-dark);padding-top:30px}
+  .c-item .k{font-size:11.5px;letter-spacing:2.4px;text-transform:uppercase;color:var(--grey-2);font-weight:700;margin-bottom:8px}
+  .c-item .v{font-size:clamp(15px,1.7vw,18px);font-weight:700;word-break:break-word}
+  .c-item .v a:hover{border-bottom:1px solid #fff}
+  @media (max-width:860px){ .contact-grid{grid-template-columns:1fr 1fr} }
+  @media (max-width:520px){ .contact-grid{grid-template-columns:1fr} }
+
+  footer{background:#000;border-top:1px solid var(--line-dark);padding:26px var(--pad);display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--grey-2);font-size:12.5px}
+  footer .fl{display:flex;gap:18px;flex-wrap:wrap}
+  footer a:hover{color:#fff}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+<style>
+  .legal{max-width:820px;margin-top:10px}
+  .legal h3{font-size:18px;font-weight:800;margin:26px 0 6px}
+  .legal p{color:var(--grey);font-size:15px;margin:0 0 8px}
+  .legal a{color:#fff}
+  .backlink{display:inline-block;margin-top:36px;border:1px solid var(--line-dark);padding:11px 20px;border-radius:999px;font-size:13px;font-weight:700;color:#fff}
+  .backlink:hover{border-color:#fff}
+</style>
+</head>
+<body>
+
+<a class="brandmark" href="index.html" aria-label="Amer Karim"><span class="cube"></span><span class="txt">Amer Karim</span></a>
+<button class="langbtn" id="langBtn" type="button">EN</button>
+
+<main>
+  <section class="slide black" id="top">
+    <div class="inner">
+      <div class="subhead" data-ar="الشروط والدعم" data-en="Terms & Support">الشروط والدعم</div>
+      <h2 class="big" data-ar="الشروط والدعم" data-en="Terms & Support">الشروط والدعم</h2>
+      <div class="legal">
+        <h3 data-ar="مين صاحب الموقع" data-en="Who runs this site">مين صاحب الموقع</h3>
+        <p data-ar="الموقع ده بورتفوليو شخصي لعامر كريم، طالب في الثانوية العامة ومطوّر ويب من القليوبية، مصر. أي حاجة بتخص الموقع أو محتواه بترجع له مباشرة على الإيميل amerkarimahmed114@gmail.com." data-en="This site is the personal portfolio of Amer Karim, a secondary-school student and web developer from Qalyubia, Egypt. Anything about the site or its content reaches him directly at amerkarimahmed114@gmail.com.">الموقع ده بورتفوليو شخصي لعامر كريم، طالب في الثانوية العامة ومطوّر ويب من القليوبية، مصر. أي حاجة بتخص الموقع أو محتواه بترجع له مباشرة على الإيميل amerkarimahmed114@gmail.com.</p>
+        <h3 data-ar="المحتوى ملكه" data-en="The content is his">المحتوى ملكه</h3>
+        <p data-ar="النصوص وصور المشاريع وصور الشهادات وتصميم الموقع كلها ملك لعامر كريم إلا لو مكتوب غير كده. الشهادات معروضة زي ما اتصدرت له، وصور المشاريع سكرين شوت لمشاريع هو بناها بنفسه." data-en="The text, project screenshots, certificate images and the design of this site belong to Amer Karim unless stated otherwise. Certificates are shown as they were issued to him, and project images are screenshots of projects he built himself.">النصوص وصور المشاريع وصور الشهادات وتصميم الموقع كلها ملك لعامر كريم إلا لو مكتوب غير كده. الشهادات معروضة زي ما اتصدرت له، وصور المشاريع سكرين شوت لمشاريع هو بناها بنفسه.</p>
+        <h3 data-ar="استخدام المحتوى" data-en="Using the content">استخدام المحتوى</h3>
+        <p data-ar="ممنوع نسخ المحتوى أو إعادة نشره أو استخدامه في شغل تجاري من غير إذن مكتوب منه. المشاهدة والقراءة ومشاركة رابط الموقع عادي ومش محتاجة إذن." data-en="Copying, republishing or using the content for commercial work needs his written permission. Reading the site and sharing its link is fine and needs no permission.">ممنوع نسخ المحتوى أو إعادة نشره أو استخدامه في شغل تجاري من غير إذن مكتوب منه. المشاهدة والقراءة ومشاركة رابط الموقع عادي ومش محتاجة إذن.</p>
+        <h3 data-ar="روابط لمواقع تانية" data-en="Links to other sites">روابط لمواقع تانية</h3>
+        <p data-ar="فيه روابط لمواقع ومشاريع تانية زي الموقع الرئيسي وGitHub وLinkedIn ويوتيوب. المواقع دي لها شروطها وسياساتها الخاصة، وهو مش مسؤول عن محتواها." data-en="The site links to other sites and projects such as the main site, GitHub, LinkedIn and YouTube. Those sites have their own terms and policies, and he is not responsible for their content.">فيه روابط لمواقع ومشاريع تانية زي الموقع الرئيسي وGitHub وLinkedIn ويوتيوب. المواقع دي لها شروطها وسياساتها الخاصة، وهو مش مسؤول عن محتواها.</p>
+        <h3 data-ar="دقة المعلومات" data-en="Accuracy">دقة المعلومات</h3>
+        <p data-ar="المعلومات بتتحدث كل ما يحصل جديد، بس المشاريع بتتطور وروابطها ممكن تتغير. السيرة الذاتية المنشورة هي آخر نسخة معتمدة منه." data-en="Information is updated as things change, but projects keep evolving and their links can change. The published CV is the latest version he has approved.">المعلومات بتتحدث كل ما يحصل جديد، بس المشاريع بتتطور وروابطها ممكن تتغير. السيرة الذاتية المنشورة هي آخر نسخة معتمدة منه.</p>
+        <h3 data-ar="من غير ضمانات" data-en="No warranties">من غير ضمانات</h3>
+        <p data-ar="الموقع مقدم زي ما هو، للعرض والتعريف بالشغل. مش فيه أي التزام بتوفر الموقع بشكل دايم ولا بخلوه من الأخطاء." data-en="The site is provided as it is, to show his work. There is no commitment that it will always be available or free of errors.">الموقع مقدم زي ما هو، للعرض والتعريف بالشغل. مش فيه أي التزام بتوفر الموقع بشكل دايم ولا بخلوه من الأخطاء.</p>
+        <h3 data-ar="تواصل" data-en="Contact">تواصل</h3>
+        <p data-ar="لأي سؤال عن الشروط دي: amerkarimahmed114@gmail.com" data-en="Questions about these terms: amerkarimahmed114@gmail.com">لأي سؤال عن الشروط دي: amerkarimahmed114@gmail.com</p>
+      </div>
+      <a class="backlink" href="index.html" data-ar="&larr; رجوع للموقع" data-en="&larr; Back to the site">&larr; رجوع للموقع</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>&copy; 2026 <span data-ar="عامر كريم" data-en="Amer Karim">عامر كريم</span> &mdash; <span data-ar="كل الحقوق محفوظة" data-en="all rights reserved">كل الحقوق محفوظة</span></div>
+  <div class="fl">
+    <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="terms.html" data-ar="الشروط والدعم" data-en="Terms &amp; Support">الشروط والدعم</a>
+    <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('langBtn');
+  function apply(lang){
+    root.lang = lang;
+    root.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    var nodes = document.querySelectorAll('[data-ar][data-en]');
+    for (var i=0;i<nodes.length;i++){
+      var v = nodes[i].getAttribute('data-' + lang);
+      if (v !== null) nodes[i].innerHTML = v;
+    }
+    btn.textContent = (lang === 'ar') ? 'EN' : 'ع';
+    try { localStorage.setItem('ak-lang', lang); } catch(e){}
+  }
+  btn.addEventListener('click', function(){ apply(root.lang === 'ar' ? 'en' : 'ar'); });
+  var saved=null;
+  try { saved = localStorage.getItem('ak-lang'); } catch(e){}
+  if (saved === 'en') apply('en');
+})();
+</script>
+</body>
+</html>
