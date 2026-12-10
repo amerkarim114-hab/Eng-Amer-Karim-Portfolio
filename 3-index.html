@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eng Amer Karim — Structural of Future | عامر كريم</title>
+<meta name="description" content="الموقع الشخصي لـ عامر كريم — طالب ثانوية عامة 2027 (علمي رياضة) ومطوّر ويب: مشاريع حقيقية، شهادات، وخبرة.">
+<meta property="og:title" content="Eng Amer Karim — عامر كريم">
+<meta property="og:description" content="طالب ثانوية عامة 2027 (علمي رياضة) ومطوّر ويب — مشاريع حقيقية وشهادات موثّقة.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@300;400;600;700;800;900&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#000000;
+    --dark:#141414;
+    --dark-2:#1b1b1b;
+    --white:#ffffff;
+    --grey:#9aa0a6;
+    --grey-2:#6b7075;
+    --line-dark:rgba(255,255,255,.14);
+    --line-light:#e3e3e3;
+    --pad:clamp(22px,5vw,72px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--black);color:var(--white);
+    font-family:"Cairo","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;
+  }
+  html[lang="en"] body{font-family:"Inter","Cairo",system-ui,sans-serif;line-height:1.65}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* ---------- fixed chrome ---------- */
+  .brandmark{
+    position:fixed;inset-inline-start:var(--pad);top:26px;z-index:60;
+    display:flex;align-items:center;gap:10px;
+    font-family:"Inter",sans-serif;font-weight:800;font-size:12.5px;letter-spacing:2.4px;text-transform:uppercase;
+  }
+  .brandmark .cube{
+    width:26px;height:26px;border:2px solid #fff;border-radius:3px;position:relative;flex:0 0 auto;
+    transform:rotate(0deg);
+  }
+  .brandmark .cube:before,.brandmark .cube:after{
+    content:"";position:absolute;inset:5px;border:2px solid #fff;
+  }
+  .brandmark .cube:before{clip-path:polygon(0 0,100% 0,50% 50%)}
+  .brandmark .cube:after{clip-path:polygon(0 100%,100% 100%,50% 50%)}
+  .brandmark span.txt{opacity:.92}
+  @media (max-width:700px){ .brandmark span.txt{display:none} .brandmark{top:18px} }
+
+  .langbtn{
+    position:fixed;inset-inline-end:var(--pad);top:24px;z-index:60;
+    background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;
+    font:inherit;font-size:12.5px;font-weight:700;letter-spacing:1px;
+    padding:7px 14px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);
+  }
+  .langbtn:hover{border-color:#fff}
+  .on-light .brandmark .cube,.on-light .brandmark .cube:before,.on-light .brandmark .cube:after{border-color:#111}
+  .on-light .brandmark{color:#111}
+  .on-light .langbtn{border-color:rgba(0,0,0,.3);color:#111}
+
+  /* ---------- slides ---------- */
+  .slide{
+    min-height:100vh;display:flex;align-items:center;
+    padding:110px var(--pad) 90px;position:relative;
+  }
+  .slide.dark{background:var(--dark)}
+  .slide.black{background:var(--black)}
+  .slide.white{background:var(--white);color:#111}
+  .inner{width:100%;max-width:1240px;margin:0 auto}
+  @media (max-width:860px){ .slide{min-height:auto;padding:80px var(--pad) 64px} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(1100px 520px at 82% 12%,rgba(80,120,160,.16),transparent 60%),
+      radial-gradient(900px 480px at 12% 88%,rgba(120,90,60,.14),transparent 62%),
+      linear-gradient(160deg,#171717 0%,#0d0d0d 60%,#000 100%);
+    min-height:100vh;
+  }
+  .hero .inner{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 200px)}
+  .hero .kicker{
+    font-family:"Inter",sans-serif;font-size:12.5px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--grey);font-weight:600;margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:"Inter","Cairo",sans-serif;font-weight:900;
+    font-size:clamp(46px,10.5vw,132px);line-height:.94;letter-spacing:-.03em;
+    margin:0;text-transform:uppercase;
+  }
+  html[lang="ar"] .hero h1{font-family:"Cairo",sans-serif;font-size:clamp(44px,9vw,116px);letter-spacing:-.01em;line-height:1.08}
+  .hero .sub{
+    margin-top:20px;color:var(--grey);font-weight:600;
+    font-size:clamp(15px,2.1vw,21px);max-width:34ch;
+  }
+  .hero .rule{height:1px;background:var(--line-dark);margin:38px 0 22px;max-width:520px}
+  .hero .meta{display:flex;gap:26px;flex-wrap:wrap;color:var(--grey);font-size:13.5px;font-weight:600;letter-spacing:.4px}
+  .hero .meta b{color:#fff;font-weight:800}
+  .scrolldown{
+    position:absolute;inset-inline-start:var(--pad);bottom:34px;font-size:12px;letter-spacing:2px;
+    text-transform:uppercase;color:var(--grey-2);display:flex;align-items:center;gap:10px;
+  }
+  .scrolldown .ln{width:44px;height:1px;background:var(--grey-2);display:inline-block}
+
+  /* ---------- headings ---------- */
+  h2.big{
+    font-family:"Inter","Cairo",sans-serif;font-weight:900;text-transform:uppercase;
+    font-size:clamp(34px,6.4vw,72px);line-height:.98;letter-spacing:-.03em;margin:0;
+  }
+  html[lang="ar"] h2.big{font-family:"Cairo",sans-serif;letter-spacing:0;line-height:1.12;text-transform:none}
+  .slide.white h2.big{color:#111}
+  .subhead{
+    font-family:"Inter",sans-serif;font-size:12.5px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--grey-2);font-weight:700;margin-bottom:14px;
+  }
+  .slide.white .subhead{color:#8a8a8a}
+  p.lead{font-size:clamp(15.5px,1.9vw,18.5px);color:#d9dcde;margin:0 0 16px;max-width:62ch}
+  .slide.white p.lead{color:#333}
+  p.lead.dim{color:var(--grey)}
+
+  /* ---------- about ---------- */
+  .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,64px);align-items:center}
+  .mono-card{
+    aspect-ratio:4/5;border:1px solid var(--line-dark);border-radius:6px;
+    background:
+      radial-gradient(520px 300px at 30% 20%,rgba(90,140,190,.18),transparent 60%),
+      linear-gradient(150deg,#1e1e1e,#0b0b0b);
+    display:grid;place-items:center;position:relative;overflow:hidden;
+  }
+  .mono-card .ak{
+    font-family:"Inter",sans-serif;font-weight:900;font-size:clamp(64px,12vw,150px);
+    letter-spacing:-.06em;color:rgba(255,255,255,.9);line-height:1;
+  }
+  .mono-card .cap{
+    position:absolute;bottom:16px;inset-inline-start:18px;font-size:11.5px;letter-spacing:2px;
+    text-transform:uppercase;color:rgba(255,255,255,.45);
+  }
+  .facts{margin-top:26px;border-top:1px solid var(--line-dark)}
+  .facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line-dark);font-size:14.5px}
+  .facts .l{color:var(--grey-2);font-weight:600}
+  .facts .v{font-weight:700;text-align:end}
+  @media (max-width:860px){ .about{grid-template-columns:1fr} .mono-card{aspect-ratio:16/10} }
+
+  /* ---------- services ---------- */
+  .services{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,64px);align-items:start}
+  .svc-list{border-top:1px solid var(--line-dark)}
+  .svc{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:24px 0;border-bottom:1px solid var(--line-dark)}
+  .svc .n{font-family:"Inter",sans-serif;font-size:15px;font-weight:700;color:var(--grey-2);padding-top:4px}
+  .svc h3{margin:0 0 6px;font-size:clamp(18px,2.2vw,23px);font-weight:800;letter-spacing:-.01em}
+  .svc p{margin:0;color:var(--grey);font-size:15px}
+  @media (max-width:860px){ .services{grid-template-columns:1fr} }
+
+  /* ---------- certifications ---------- */
+  .cert-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:34px}
+  .cert-head .count{margin-inline-start:auto;font-size:13.5px;color:#8a8a8a;font-weight:700}
+  .cert-row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,30px)}
+  .cert-card{border:1px solid #111;background:#fff;display:flex;flex-direction:column}
+  .cert-card .frame{
+    background:#f4f4f4;display:grid;place-items:center;padding:10px;height:clamp(180px,20vw,240px);
+  }
+  .cert-card img{width:100%;height:100%;object-fit:contain}
+  .cert-card .bar{
+    background:#000;color:#fff;padding:11px 14px;font-size:13.5px;font-weight:700;line-height:1.5;
+  }
+  .cert-card .bar small{display:block;color:#a9a9a9;font-weight:600;font-size:11.5px;letter-spacing:.6px;margin-top:2px}
+  @media (max-width:860px){ .cert-row{grid-template-columns:1fr} .cert-card .frame{height:220px} }
+  .cert-foot{margin-top:26px;font-size:13.5px;color:#666}
+  .cert-foot a{font-weight:800;color:#111;border-bottom:1px solid #111}
+
+  /* ---------- sample work ---------- */
+  .work{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(20px,3vw,48px);align-items:start}
+  .work .label{
+    font-family:"Playfair Display",serif;font-style:italic;font-weight:600;
+    font-size:clamp(34px,5.4vw,62px);line-height:1.05;color:#fff;
+  }
+  html[lang="ar"] .work .label{font-family:"Cairo",sans-serif;font-style:normal;font-weight:900}
+  .work .body{display:grid;gap:18px}
+  .work .top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .work .num{font-family:"Inter",sans-serif;font-size:15px;font-weight:700;color:var(--grey-2)}
+  .work .title{font-size:clamp(20px,2.6vw,30px);font-weight:800;margin:0;letter-spacing:-.02em}
+  .work .desc{color:var(--grey);font-size:15.5px;margin:0;max-width:62ch}
+  .work .shot{
+    border:1px solid var(--line-dark);border-radius:6px;overflow:hidden;background:#0a0a0a;
+    box-shadow:0 30px 70px -40px rgba(0,0,0,.9);
+  }
+  .work .shot img{width:100%}
+  .work .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:2px}
+  .work .live{
+    display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;letter-spacing:.4px;
+    border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px;
+  }
+  .work .live:hover{border-color:#fff}
+  .work .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .work .tag{border:1px solid var(--line-dark);border-radius:999px;padding:4px 11px;font-size:12px;color:var(--grey);font-weight:700}
+  .css-shot{
+    aspect-ratio:16/9;display:grid;place-items:center;text-align:center;
+    background:
+      radial-gradient(600px 300px at 30% 30%,rgba(60,110,160,.35),transparent 62%),
+      radial-gradient(500px 260px at 75% 70%,rgba(150,90,60,.3),transparent 62%),
+      #05070d;
+  }
+  .css-shot .t{font-family:"Inter",sans-serif;font-weight:900;letter-spacing:.22em;font-size:clamp(18px,3vw,32px);text-transform:uppercase}
+  .css-shot .s{color:var(--grey);font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;margin-top:10px}
+  @media (max-width:860px){ .work{grid-template-columns:1fr} }
+
+  /* ---------- experience / education ---------- */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px)}
+  .col{max-width:900px}
+  .exp{border-top:1px solid var(--line-dark);padding:22px 0;display:grid;grid-template-columns:1fr auto;gap:4px 18px}
+  .exp h3{margin:0;font-size:18.5px;font-weight:800}
+  .exp .org{color:var(--grey);font-size:14px;font-weight:600;margin:2px 0 0}
+  .exp .when{color:var(--grey-2);font-size:13px;font-weight:700;white-space:nowrap}
+  .exp p{grid-column:1/-1;margin:8px 0 0;color:var(--grey);font-size:14.5px}
+  @media (max-width:860px){ .two{grid-template-columns:1fr} }
+
+  /* ---------- contact ---------- */
+  .contact-h{font-family:"Inter","Cairo",sans-serif;font-weight:300;font-size:clamp(38px,7vw,86px);letter-spacing:-.03em;margin:0 0 40px;color:#e8e8e8}
+  html[lang="ar"] .contact-h{font-family:"Cairo",sans-serif;font-weight:900;letter-spacing:0}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,30px);border-top:1px solid var(--line-dark);padding-top:30px}
+  .c-item .k{font-size:11.5px;letter-spacing:2.4px;text-transform:uppercase;color:var(--grey-2);font-weight:700;margin-bottom:8px}
+  .c-item .v{font-size:clamp(15px,1.7vw,18px);font-weight:700;word-break:break-word}
+  .c-item .v a:hover{border-bottom:1px solid #fff}
+  @media (max-width:860px){ .contact-grid{grid-template-columns:1fr 1fr} }
+  @media (max-width:520px){ .contact-grid{grid-template-columns:1fr} }
+
+  footer{background:#000;border-top:1px solid var(--line-dark);padding:26px var(--pad);display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--grey-2);font-size:12.5px}
+  footer .fl{display:flex;gap:18px;flex-wrap:wrap}
+  footer a:hover{color:#fff}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<a class="brandmark" href="#top" aria-label="Amer Karim"><span class="cube"></span><span class="txt">Amer Karim</span></a>
+<button class="langbtn" id="langBtn" type="button">EN</button>
+
+<main id="top">
+
+  <!-- 1 · HERO -->
+  <section class="slide hero" id="hero">
+    <div class="inner">
+      <div class="kicker" data-ar="مهندس المستقبل · دفعة 2027" data-en="Future engineer · class of 2027">مهندس المستقبل · دفعة 2027</div>
+      <h1><span data-ar="عامر" data-en="AMER">عامر</span><br><span data-ar="كريم" data-en="KARIM">كريم</span></h1>
+      <p class="sub" data-ar="طالب ثانوية عامة 2027 — علمي رياضة، ومطوّر ويب بيبني مشاريع حقيقية." data-en="Thanawiya Amma 2027 student — science &amp; mathematics, and a web developer building real projects.">طالب ثانوية عامة 2027 — علمي رياضة، ومطوّر ويب بيبني مشاريع حقيقية.</p>
+      <div class="rule"></div>
+      <div class="meta">
+        <span><b data-ar="+500" data-en="500+">+500</b> <span data-ar="مشروع ويب" data-en="web projects">مشروع ويب</span></span>
+        <span><b>32</b> <span data-ar="شهادة موثّقة" data-en="documented certificates">شهادة موثّقة</span></span>
+        <span><b>6</b> <span data-ar="مشاريع مختارة" data-en="featured projects">مشاريع مختارة</span></span>
+      </div>
+    </div>
+    <div class="scrolldown"><span class="ln"></span><span data-ar="اتفرج لتحت" data-en="Scroll">اتفرج لتحت</span></div>
+  </section>
+
+  <!-- 2 · ABOUT -->
+  <section class="slide dark" id="about">
+    <div class="inner">
+      <div class="about">
+        <div class="mono-card reveal">
+          <div class="ak">AK</div>
+          <div class="cap" data-ar="عامر كريم أحمد حمدي" data-en="Amer Karim Ahmed Hamdy">عامر كريم أحمد حمدي</div>
+        </div>
+        <div>
+          <div class="subhead" data-ar="نبذة" data-en="Introduction">نبذة</div>
+          <h2 class="big"><span data-ar="عني" data-en="About">عني</span><br><span data-ar="أنا" data-en="Me">أنا</span></h2>
+          <p class="lead" style="margin-top:26px" data-ar="أنا عامر كريم أحمد حمدي، طالب في الصف الثالث الثانوي (علمي رياضة) بمدرسة السلام الثانوية بنين، محافظة القليوبية. ببني مواقع وأدوات تعليمية بالكود، وباستخدم Python وHTML وCSS وJavaScript في شغل حقيقي منشور على النت." data-en="I am Amer Karim Ahmed Hamdy, a third-year secondary student (science &amp; mathematics) at Al-Salam Secondary School for Boys, Qalyubia, Egypt. I build websites and study tools with code, using Python, HTML, CSS and JavaScript for real work published on the web.">أنا عامر كريم أحمد حمدي، طالب في الصف الثالث الثانوي (علمي رياضة) بمدرسة السلام الثانوية بنين، محافظة القليوبية. ببني مواقع وأدوات تعليمية بالكود، وباستخدم Python وHTML وCSS وJavaScript في شغل حقيقي منشور على النت.</p>
+          <p class="lead dim" data-ar="شغلي ماشي في اتجاهين: أدوات تعليمية لطلاب الثانوية العامة، وتجارب ثلاثية الأبعاد على المتصفح. كل مشروع ليه لينك شغّال ومفتوح، مش مجرد صورة." data-en="My work runs in two directions: study tools for secondary-school students, and 3D experiences in the browser. Every project has a live, open link, not just a screenshot.">شغلي ماشي في اتجاهين: أدوات تعليمية لطلاب الثانوية العامة، وتجارب ثلاثية الأبعاد على المتصفح. كل مشروع ليه لينك شغّال ومفتوح، مش مجرد صورة.</p>
+          <p class="lead dim" data-ar="هدفي إني أبقى مهندس، وببني الأساس من دلوقتي: كورسات بشهادات موثّقة، ومشاريع بتزيد كل أسبوع، وموقع واحد بيجمع كل حاجة." data-en="My goal is to become an engineer, and I am building the base now: courses with documented certificates, projects that grow every week, and one site that gathers everything.">هدفي إني أبقى مهندس، وببني الأساس من دلوقتي: كورسات بشهادات موثّقة، ومشاريع بتزيد كل أسبوع، وموقع واحد بيجمع كل حاجة.</p>
+          <div class="facts">
+            <div><span class="l" data-ar="المحافظة" data-en="Governorate">المحافظة</span><span class="v" data-ar="القليوبية، مصر" data-en="Qalyubia, Egypt">القليوبية، مصر</span></div>
+            <div><span class="l" data-ar="المرحلة" data-en="Stage">المرحلة</span><span class="v" data-ar="ثالثة ثانوي — 2027" data-en="Third secondary — 2027">ثالثة ثانوي — 2027</span></div>
+            <div><span class="l" data-ar="الشعبة" data-en="Track">الشعبة</span><span class="v" data-ar="علمي رياضة" data-en="Science &amp; mathematics">علمي رياضة</span></div>
+            <div><span class="l" data-ar="الاهتمام" data-en="Focus">الاهتمام</span><span class="v" data-ar="هندسة · برمجة · تصميم" data-en="Engineering · code · design">هندسة · برمجة · تصميم</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · SERVICES -->
+  <section class="slide dark" id="services">
+    <div class="inner">
+      <div class="services">
+        <div>
+          <div class="subhead" data-ar="الخدمات" data-en="Services">الخدمات</div>
+          <h2 class="big"><span data-ar="اللي" data-en="Our">اللي</span><br><span data-ar="بقدمه" data-en="Services">بقدمه</span></h2>
+        </div>
+        <div class="svc-list">
+          <div class="svc reveal">
+            <div class="n">01</div>
+            <div>
+              <h3 data-ar="تطوير مواقع كاملة" data-en="Full website development">تطوير مواقع كاملة</h3>
+              <p data-ar="مواقع عربي/إنجليزي، متوافقة مع الموبايل، منشورة على Vercel وCloudflare Pages وGitHub Pages." data-en="Arabic/English sites, mobile-friendly, deployed on Vercel, Cloudflare Pages and GitHub Pages.">مواقع عربي/إنجليزي، متوافقة مع الموبايل، منشورة على Vercel وCloudflare Pages وGitHub Pages.</p>
+            </div>
+          </div>
+          <div class="svc reveal">
+            <div class="n">02</div>
+            <div>
+              <h3 data-ar="أدوات ومنصات تعليمية" data-en="Study tools and platforms">أدوات ومنصات تعليمية</h3>
+              <p data-ar="منصة أسئلة وامتحانات بمؤقت، مراجعة أخطاء، تحدي يومي، وحسابات فيزياء ورياضيات للثانوية العامة." data-en="An exam platform with a timer, mistakes review and a daily challenge, plus physics and maths calculators for secondary school.">منصة أسئلة وامتحانات بمؤقت، مراجعة أخطاء، تحدي يومي، وحسابات فيزياء ورياضيات للثانوية العامة.</p>
+            </div>
+          </div>
+          <div class="svc reveal">
+            <div class="n">03</div>
+            <div>
+              <h3 data-ar="تجارب ثلاثية الأبعاد على الويب" data-en="3D experiences on the web">تجارب ثلاثية الأبعاد على الويب</h3>
+              <p data-ar="نماذج ومشاهد تفاعلية في المتصفح: نظام شمسي، رحلة فضاء، ومشاريع علمية بمؤثرات حقيقية." data-en="Interactive models and scenes in the browser: a solar system, a space flight, and science projects with real effects.">نماذج ومشاهد تفاعلية في المتصفح: نظام شمسي، رحلة فضاء، ومشاريع علمية بمؤثرات حقيقية.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · CERTIFICATIONS 1 -->
+  <section class="slide white" id="certificates">
+    <div class="inner">
+      <div class="cert-head">
+        <div>
+          <div class="subhead" data-ar="شهاداتي" data-en="My certificates">شهاداتي</div>
+          <h2 class="big" data-ar="الشهادات" data-en="Certifications">الشهادات</h2>
+        </div>
+        <div class="count" data-ar="شهادات حقيقية — من Cisco Networking Academy" data-en="Real certificates — from Cisco Networking Academy">شهادات حقيقية — من Cisco Networking Academy</div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-card reveal">
+          <div class="frame"><img src="2-cert01.jpg" alt="Python Essentials 1 — Cisco Networking Academy"></div>
+          <div class="bar">Python Essentials 1<small>Cisco Networking Academy · 2025-08-14</small></div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="frame"><img src="3-cert02.jpg" alt="English for IT 1 — Cisco Networking Academy"></div>
+          <div class="bar">English for IT 1<small>Cisco Networking Academy · وزارة التربية والتعليم بالقليوبية</small></div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="frame"><img src="4-cert03.jpg" alt="Cyber Threat Management — Cisco Networking Academy"></div>
+          <div class="bar">Cyber Threat Management<small>Cisco Networking Academy · 2025-09-20</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · CERTIFICATIONS 2 -->
+  <section class="slide white">
+    <div class="inner">
+      <div class="cert-head">
+        <div>
+          <div class="subhead" data-ar="شهاداتي" data-en="My certificates">شهاداتي</div>
+          <h2 class="big" data-ar="الشهادات" data-en="Certifications">الشهادات</h2>
+        </div>
+        <div class="count" data-ar="IBM SkillsBuild وMicrosoft" data-en="IBM SkillsBuild and Microsoft">IBM SkillsBuild وMicrosoft</div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-card reveal">
+          <div class="frame"><img src="5-cert04.jpg" alt="AI Fundamentals with IBM SkillsBuild"></div>
+          <div class="bar">AI Fundamentals with IBM SkillsBuild<small>IBM SkillsBuild · 2025-10-15</small></div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="frame"><img src="6-cert05.jpg" alt="Microsoft Elevate Educator — Explorer badge"></div>
+          <div class="bar">Microsoft Elevate Educator — Explorer<small>Microsoft · Credly · 2026-06-13</small></div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="frame"><img src="7-cert06.jpg" alt="Microsoft Elevate Educator — Expert"></div>
+          <div class="bar">Microsoft Elevate Educator — Expert<small>Microsoft · 2026-2027</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · CERTIFICATIONS 3 -->
+  <section class="slide white">
+    <div class="inner">
+      <div class="cert-head">
+        <div>
+          <div class="subhead" data-ar="شهاداتي" data-en="My certificates">شهاداتي</div>
+          <h2 class="big" data-ar="الشهادات" data-en="Certifications">الشهادات</h2>
+        </div>
+        <div class="count" data-ar="MIT App Inventor · Digiteach · ClassPoint" data-en="MIT App Inventor · Digiteach · ClassPoint">MIT App Inventor · Digiteach · ClassPoint</div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-card reveal">
+          <div class="frame"><img src="8-cert07.jpg" alt="شهادة تميز وإبداع — MIT App Inventor"></div>
+          <div class="bar"><span data-ar="تميّز وإبداع — MIT App Inventor" data-en="Excellence &amp; creativity — MIT App Inventor">تميّز وإبداع — MIT App Inventor</span><small>Microsoft Qalyubia · 2025-08-09</small></div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="frame"><img src="9-cert08.jpg" alt="Quizalize Certified Educator — Digiteach"></div>
+          <div class="bar">Quizalize Certified Educator<small>Digiteach · 2026-06-12</small></div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="frame"><img src="10-cert09.jpg" alt="ClassPoint Workshop certificate"></div>
+          <div class="bar">ClassPoint Workshop<small>ClassPoint · Egypt · 2026-06-19</small></div>
+        </div>
+      </div>
+      <div class="cert-foot" data-ar="دي ٩ شهادات من أصل ٣٢ شهادة و٢٥ شارة على الموقع الرئيسي — كل شهادة بنسختها وملف PDF بتاعها." data-en="Nine of 32 certificates and 25 badges on my main site — each with its own copy and PDF file.">دي ٩ شهادات من أصل ٣٢ شهادة و٢٥ شارة على الموقع الرئيسي — كل شهادة بنسختها وملف PDF بتاعها. <a href="https://eng-amer-karim.vercel.app/#certs" target="_blank" rel="noopener" data-ar="شوف كل الشهادات ↗" data-en="See all certificates ↗">شوف كل الشهادات ↗</a></div>
+    </div>
+  </section>
+
+  <!-- 7 · SAMPLE WORK 01 -->
+  <section class="slide black" id="work">
+    <div class="inner">
+      <div class="work">
+        <div class="label" data-ar="شغل / مختار." data-en="Sample / Work.">شغل / مختار.</div>
+        <div class="body reveal">
+          <div class="top"><span class="num">01</span><h3 class="title" data-ar="الموقع الرئيسي — بشمهندس عامر كريم" data-en="Main site — Eng Amer Karim">الموقع الرئيسي — بشمهندس عامر كريم</h3></div>
+          <p class="desc" data-ar="الموقع اللي بيجمع كل شغلي: المشاريع، الشهادات، الكورسات، والمساحات اليومية — عربي وإنجليزي، بفكرة تطبيق قابل للتثبيت." data-en="The site that holds all my work: projects, certificates, courses and daily spaces — Arabic and English, built as an installable app.">الموقع اللي بيجمع كل شغلي: المشاريع، الشهادات، الكورسات، والمساحات اليومية — عربي وإنجليزي، بفكرة تطبيق قابل للتثبيت.</p>
+          <div class="shot"><img src="11-shot-hub.jpg" alt="Screenshot of eng-amer-karim.vercel.app"></div>
+          <div class="cta">
+            <a class="live" href="https://eng-amer-karim.vercel.app/" target="_blank" rel="noopener">eng-amer-karim.vercel.app ↗</a>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">PWA</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · SAMPLE WORK 02 -->
+  <section class="slide black">
+    <div class="inner">
+      <div class="work">
+        <div class="label" data-ar="شغل / مختار." data-en="Sample / Work.">شغل / مختار.</div>
+        <div class="body reveal">
+          <div class="top"><span class="num">02</span><h3 class="title">Senior 2027 Team</h3></div>
+          <p class="desc" data-ar="منصة تعليمية لطلاب الثانوية: ١٦ وحدة فيزياء ورياضيات، أسئلة مشروحة، امتحانات بمؤقت، تصحيح ونتائج، تحدي يومي ومراجعة أخطاء." data-en="A study platform for secondary students: 16 physics and maths units, explained questions, timed exams with grading and results, a daily challenge and mistakes review.">منصة تعليمية لطلاب الثانوية: ١٦ وحدة فيزياء ورياضيات، أسئلة مشروحة، امتحانات بمؤقت، تصحيح ونتائج، تحدي يومي ومراجعة أخطاء.</p>
+          <div class="shot"><img src="12-shot-senior.jpg" alt="Screenshot of Senior 2027 Team platform"></div>
+          <div class="cta">
+            <a class="live" href="https://senior-2027-team.vercel.app/" target="_blank" rel="noopener">senior-2027-team.vercel.app ↗</a>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Supabase</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · SAMPLE WORK 03 -->
+  <section class="slide black">
+    <div class="inner">
+      <div class="work">
+        <div class="label" data-ar="شغل / مختار." data-en="Sample / Work.">شغل / مختار.</div>
+        <div class="body reveal">
+          <div class="top"><span class="num">03</span><h3 class="title" data-ar="Orbit — مستكشف النظام الشمسي" data-en="Orbit — Solar System Explorer">Orbit — مستكشف النظام الشمسي</h3></div>
+          <p class="desc" data-ar="نموذج ثلاثي الأبعاد للنظام الشمسي في المتصفح: مدارات، بيانات كل كوكب، تحكم في السرعة والتركيز، وواجهة عربي/إنجليزي." data-en="A 3D solar system in the browser: orbits, data for every planet, speed and focus controls, and an Arabic/English interface.">نموذج ثلاثي الأبعاد للنظام الشمسي في المتصفح: مدارات، بيانات كل كوكب، تحكم في السرعة والتركيز، وواجهة عربي/إنجليزي.</p>
+          <div class="shot"><img src="13-shot-orbit.jpg" alt="Screenshot of the Orbit solar system project"></div>
+          <div class="cta">
+            <a class="live" href="https://amerkarim114-hab.github.io/Orbit-Solar-System/" target="_blank" rel="noopener">amerkarim114-hab.github.io/Orbit-Solar-System ↗</a>
+            <div class="tags"><span class="tag">Three.js</span><span class="tag">JavaScript</span><span class="tag">WebGL</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · SAMPLE WORK 04 -->
+  <section class="slide black">
+    <div class="inner">
+      <div class="work">
+        <div class="label" data-ar="شغل / مختار." data-en="Sample / Work.">شغل / مختار.</div>
+        <div class="body reveal">
+          <div class="top"><span class="num">04</span><h3 class="title">Amer Space</h3></div>
+          <p class="desc" data-ar="رحلة فضاء ثلاثية الأبعاد: إقلاع، وهبوط على الأرض والقمر، ومجرة، ومقصورة قمرة، ونماذج مركبات (ISS، هابل، جيمس ويب، مكوك، باركر)." data-en="A 3D space flight: takeoff, landing on Earth and the Moon, a galaxy, a cockpit, and vehicle models (ISS, Hubble, JWST, shuttle, Parker).">رحلة فضاء ثلاثية الأبعاد: إقلاع، وهبوط على الأرض والقمر، ومجرة، ومقصورة قمرة، ونماذج مركبات (ISS، هابل، جيمس ويب، مكوك، باركر).</p>
+          <div class="shot css-shot">
+            <div>
+              <div class="t">Amer Space</div>
+              <div class="s" data-ar="رحلة ثلاثية الأبعاد" data-en="3D space flight">رحلة ثلاثية الأبعاد</div>
+            </div>
+          </div>
+          <div class="cta">
+            <a class="live" href="https://amer-space.pages.dev/" target="_blank" rel="noopener">amer-space.pages.dev ↗</a>
+            <div class="tags"><span class="tag">Three.js</span><span class="tag">JavaScript</span><span class="tag">Cloudflare Pages</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · EXPERIENCE -->
+  <section class="slide black" id="experience">
+    <div class="inner">
+      <div class="subhead" data-ar="الخبرة" data-en="Experience">الخبرة</div>
+      <h2 class="big" style="margin-bottom:26px" data-ar="الخبرة" data-en="Experience">الخبرة</h2>
+      <div class="col">
+        <div class="exp reveal">
+                    <div>
+                      <h3 data-ar="مطوّر ويب — عمل حر" data-en="Web developer — freelance">مطوّر ويب — عمل حر</h3>
+                      <p class="org" data-ar="مشاريع خاصة، منشورة على النت" data-en="Own projects, published on the web">مشاريع خاصة، منشورة على النت</p>
+                    </div>
+                    <span class="when">2026 — <span data-ar="الآن" data-en="present">الآن</span></span>
+                    <p data-ar="بناء ونشر أكتر من ٥٠٠ مشروع ويب على GitHub Pages وVercel وCloudflare Pages، منهم منصة تعليمية ومواقع ثلاثية الأبعاد وموقع شخصي بيجمع كل الشغل." data-en="Built and shipped 500+ web projects on GitHub Pages, Vercel and Cloudflare Pages, including a study platform, 3D sites and a personal site that gathers everything.">بناء ونشر أكتر من ٥٠٠ مشروع ويب على GitHub Pages وVercel وCloudflare Pages، منهم منصة تعليمية ومواقع ثلاثية الأبعاد وموقع شخصي بيجمع كل الشغل.</p>
+                  </div>
+        <div class="exp reveal">
+                    <div>
+                      <h3 data-ar="صانع محتوى — قناة Elfolazy" data-en="Content creator — Elfolazy channel">صانع محتوى — قناة Elfolazy</h3>
+                      <p class="org" data-ar="محتوى على يوتيوب" data-en="Content on YouTube">محتوى على يوتيوب</p>
+                    </div>
+                    <span class="when">2026 — <span data-ar="الآن" data-en="present">الآن</span></span>
+                    <p data-ar="محتوى ومونتاج وفيديوهات تعليمية، وبناء هوية القناة وصفحاتها." data-en="Content, editing and educational videos, plus building the channel's identity and pages.">محتوى ومونتاج وفيديوهات تعليمية، وبناء هوية القناة وصفحاتها.</p>
+                  </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · EDUCATION -->
+  <section class="slide black" id="education">
+    <div class="inner">
+      <div class="subhead" data-ar="التعليم" data-en="Education">التعليم</div>
+      <h2 class="big" style="margin-bottom:26px" data-ar="التعليم" data-en="Education">التعليم</h2>
+      <div class="col">
+        <div class="exp reveal">
+                    <div>
+                      <h3 data-ar="الثانوية العامة — علمي رياضة" data-en="Thanawiya Amma — science &amp; mathematics">الثانوية العامة — علمي رياضة</h3>
+                      <p class="org" data-ar="مدرسة السلام الثانوية بنين — القليوبية" data-en="Al-Salam Secondary School for Boys — Qalyubia">مدرسة السلام الثانوية بنين — القليوبية</p>
+                    </div>
+                    <span class="when">2024 — 2027</span>
+                  </div>
+        <div class="exp reveal">
+                    <div>
+                      <h3 data-ar="الشهادة الإعدادية" data-en="Preparatory certificate">الشهادة الإعدادية</h3>
+                      <p class="org" data-ar="مدرسة خالد بن الوليد الإعدادية بنين — 248/280" data-en="Khalid Ibn Al-Walid Preparatory School for Boys — 248/280">مدرسة خالد بن الوليد الإعدادية بنين — 248/280</p>
+                    </div>
+                    <span class="when">2023</span>
+                  </div>
+        <div class="exp reveal">
+                    <div>
+                      <h3 data-ar="كورسات معتمدة" data-en="Certified courses">كورسات معتمدة</h3>
+                      <p class="org" data-ar="Cisco · IBM SkillsBuild · Microsoft · MIT App Inventor" data-en="Cisco · IBM SkillsBuild · Microsoft · MIT App Inventor">Cisco · IBM SkillsBuild · Microsoft · MIT App Inventor</p>
+                    </div>
+                    <span class="when">2025 — 2026</span>
+                  </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · CONTACT -->
+  <section class="slide black" id="contact">
+    <div class="inner">
+      <div class="subhead" data-ar="تواصل" data-en="Contact">تواصل</div>
+      <h2 class="contact-h" data-ar="خلّينا على تواصل." data-en="Stay in Touch.">خلّينا على تواصل.</h2>
+      <div class="contact-grid">
+        <div class="c-item">
+          <div class="k" data-ar="المكان" data-en="Location">المكان</div>
+          <div class="v" data-ar="القليوبية، مصر" data-en="Qalyubia, Egypt">القليوبية، مصر</div>
+        </div>
+        <div class="c-item">
+          <div class="k" data-ar="الإيميل" data-en="Email">الإيميل</div>
+          <div class="v"><a href="mailto:amerkarimahmed114@gmail.com">amerkarimahmed114@gmail.com</a></div>
+        </div>
+        <div class="c-item">
+          <div class="k" data-ar="الموبايل / واتساب" data-en="Phone / WhatsApp">الموبايل / واتساب</div>
+          <div class="v"><a href="https://wa.me/201104310412" target="_blank" rel="noopener" dir="ltr">+20 110 431 0412</a></div>
+        </div>
+        <div class="c-item">
+          <div class="k">GitHub</div>
+          <div class="v"><a href="https://github.com/amerkarim114-hab" target="_blank" rel="noopener">amerkarim114-hab</a></div>
+        </div>
+        <div class="c-item">
+          <div class="k" data-ar="الموقع الرئيسي" data-en="Main site">الموقع الرئيسي</div>
+          <div class="v"><a href="https://eng-amer-karim.vercel.app/" target="_blank" rel="noopener">eng-amer-karim.vercel.app</a></div>
+        </div>
+        <div class="c-item">
+          <div class="k">LinkedIn</div>
+          <div class="v"><a href="https://www.linkedin.com/in/amer-karim-" target="_blank" rel="noopener">amer-karim</a></div>
+        </div>
+        <div class="c-item">
+          <div class="k" data-ar="السيرة الذاتية" data-en="CV">السيرة الذاتية</div>
+          <div class="v"><a href="https://eng-amer-karim.vercel.app/Eng-Amer-Karim-CV.pdf" target="_blank" rel="noopener" data-ar="تحميل PDF ↗" data-en="Download PDF ↗">تحميل PDF ↗</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>© 2026 <span data-ar="عامر كريم" data-en="Amer Karim">عامر كريم</span> — <span data-ar="كل الحقوق محفوظة" data-en="all rights reserved">كل الحقوق محفوظة</span></div>
+  <div class="fl">
+    <a href="#about" data-ar="عني" data-en="About">عني</a>
+    <a href="#certificates" data-ar="الشهادات" data-en="Certificates">الشهادات</a>
+    <a href="#work" data-ar="المشاريع" data-en="Projects">المشاريع</a>
+    <a href="https://www.youtube.com/@Elfolazy" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://eng-amer-karim.vercel.app/" target="_blank" rel="noopener" data-ar="الموقع الرئيسي" data-en="Main site">الموقع الرئيسي</a>
+    <a href="terms.html" data-ar="الشروط والدعم" data-en="Terms &amp; Support">الشروط والدعم</a>
+    <a href="privacy.html" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('langBtn');
+
+  function apply(lang){
+    root.lang = lang;
+    root.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    var nodes = document.querySelectorAll('[data-ar][data-en]');
+    for (var i=0;i<nodes.length;i++){
+      var v = nodes[i].getAttribute('data-' + lang);
+      if (v !== null) nodes[i].innerHTML = v;
+    }
+    btn.textContent = (lang === 'ar') ? 'EN' : 'ع';
+    try { localStorage.setItem('ak-lang', lang); } catch(e){}
+  }
+  btn.addEventListener('click', function(){ apply(root.lang === 'ar' ? 'en' : 'ar'); });
+
+  var saved=null;
+  try { saved = localStorage.getItem('ak-lang'); } catch(e){}
+  if (saved === 'en') apply('en');
+
+  // invert fixed chrome over white slides
+  var light = document.querySelectorAll('.slide.white');
+  var chrome = [document.querySelector('.brandmark'), document.querySelector('.langbtn')];
+  if ('IntersectionObserver' in window && light.length){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) document.body.classList.add('on-light');
+        else if (en.boundingClientRect.top > 0) document.body.classList.remove('on-light');
+      });
+    }, { threshold: 0.45 });
+    light.forEach(function(s){ io.observe(s); });
+  }
+
+  if ('IntersectionObserver' in window){
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io2.unobserve(en.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io2.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
