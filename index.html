@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -234,6 +234,24 @@
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+:root{--accent:#a7f3d0;--surface:#102c29;--line-light:#d2e7e2}
+html{scroll-padding-top:90px}
+body{background:#071d1b}
+.slide.hero,.slide.dark,.slide.black{background:linear-gradient(145deg,#071d1b,#123b35);color:#f0fdfa}
+.slide.white{background:#edf7f3;color:#163b35}
+.hero h1{color:#d1fae5}
+.hero .sub,.hero .meta{color:#d5ebe5}
+.slide{min-height:auto;padding-block:clamp(44px,7vw,90px)}
+.hero{min-height:72vh}
+.cert-row,.work,.contact-grid,.svc-list{gap:16px}
+.cert-card,.mono-card,.body,.svc{border-radius:18px}
+details.portfolio-archive{max-width:1200px;margin:0 auto;padding:16px var(--pad);color:#d1fae5}
+details.portfolio-archive>summary{cursor:pointer;padding:16px 20px;border:1px solid #4d8277;border-radius:14px;background:#123b35;font-weight:700}
+details.portfolio-archive[open]>summary{margin-bottom:20px}
+details.portfolio-archive .slide{border-radius:20px;margin-bottom:14px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #34d399;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1!important;transform:none!important}}
 </style>
 <script type="application/ld+json">
 {
@@ -375,6 +393,7 @@
     </div>
   </section>
 
+<details class="portfolio-archive"><summary data-ar="عرض الشهادات" data-en="View certifications">View certifications</summary>
   <!-- 4 · CERTIFICATIONS 1 -->
   <section class="slide white" id="certificates">
     <div class="inner">
@@ -457,6 +476,7 @@
     </div>
   </section>
 
+</details>
   <!-- 7 · SAMPLE WORK 01 -->
   <section class="slide black" id="work">
     <div class="inner">
@@ -475,6 +495,7 @@
     </div>
   </section>
 
+<details class="portfolio-archive"><summary data-ar="المزيد من المشاريع" data-en="More selected work">More selected work</summary>
   <!-- 8 · SAMPLE WORK 02 -->
   <section class="slide black">
     <div class="inner">
@@ -535,7 +556,8 @@
   </section>
 
   <!-- 11 · EXPERIENCE -->
-  <section class="slide black" id="experience">
+  </details>
+<section class="slide black" id="experience">
     <div class="inner">
       <div class="subhead" data-ar="الخبرة" data-en="Experience">الخبرة</div>
       <h2 class="big" style="margin-bottom:26px" data-ar="الخبرة" data-en="Experience">الخبرة</h2>
@@ -668,7 +690,7 @@
 
   var saved=null;
   try { saved = localStorage.getItem('ak-lang'); } catch(e){}
-  if (saved === 'en') apply('en');
+  apply(saved === 'ar' ? 'ar' : 'en');
 
   // invert fixed chrome over white slides
   var light = document.querySelectorAll('.slide.white');
